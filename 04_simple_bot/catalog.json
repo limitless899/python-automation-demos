@@ -1,0 +1,5 @@
+[
+  {"id": "bot-notify", "title": "Бот сповіщень", "price": 4500, "blurb": "CSV/сайт → повідомлення в Telegram"},
+  {"id": "parser", "title": "Парсер вітрини", "price": 3800, "blurb": "Товари, ціни, наявність у таблицю"},
+  {"id": "report", "title": "Звіт з Excel/CSV", "price": 2200, "blurb": "Суми, фільтри, HTML для замовника"}
+]

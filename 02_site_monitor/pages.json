@@ -1,0 +1,5 @@
+[
+  {"id": "coffee", "name": "Прайс кави", "file": "fixtures/coffee.html"},
+  {"id": "hosting", "name": "Тариф хостингу", "file": "fixtures/hosting.html"},
+  {"id": "news", "name": "Новини магазину", "file": "fixtures/news.html"}
+]

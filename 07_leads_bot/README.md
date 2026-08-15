@@ -1,20 +1,10 @@
-# Бот збору заявок
+# Бот заявок
 
-Навчальне демо: клієнт пише боту ім’я → телефон → задачу. Все в SQLite, вигрузка в CSV.
-
-Перевірка **без Telegram**:
+Учебное демо: анкета → SQLite → CSV и HTML-доска. Не клиентский кейс.
 
 ```powershell
 python bot.py --demo
 ```
 
-Має надрукувати таблицю з 2 заявками і створити `leads.csv`.
-
-Живий бот:
-
-```powershell
-set BOT_TOKEN=токен
-python bot.py
-```
-
-У Telegram: `/start` → відповісти на 3 питання → `/export`.
+Открой `leads.html`. Живой бот: `$env:BOT_TOKEN="..."` → `python bot.py`.  
+Команды: `/start`, `/list`, `/export`, `/cancel`.

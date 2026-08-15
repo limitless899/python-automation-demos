@@ -1,4 +1,4 @@
-"""Трекер цен: читает витрины (локальные HTML), пишет историю и дашборд."""
+"""Трекер цен: локальні вітрини → історія + дашборд."""
 
 from __future__ import annotations
 
@@ -52,43 +52,51 @@ def snapshot() -> list[dict]:
 
 
 def render(rows: list[dict]) -> None:
+    drops = sum(1 for row in rows if (row["delta"] or 0) < 0)
     cards = []
     for row in rows:
         delta = row["delta"]
         if delta is None:
-            badge = "перший знімок"
+            badge, klass = "перший знімок", "flat"
         elif delta > 0:
-            badge = f"+{delta} ₴ подорожчало"
+            badge, klass = f"+{delta} UAH подорожчало", "up"
         elif delta < 0:
-            badge = f"{delta} ₴ дешевше"
+            badge, klass = f"{delta} UAH дешевше", "down"
         else:
-            badge = "без змін"
+            badge, klass = "без змін", "flat"
+        peak = max((p["price"] or 0) for p in row["series"]) or 1
         bars = "".join(
-            f'<i style="height:{max(8, int((p["price"] or 0) / 8))}px" title="{p["price"]}"></i>'
-            for p in row["series"][-12:]
+            f'<i style="height:{max(10, int((p["price"] or 0) / peak * 72))}px" title="{p["price"]}"></i>'
+            for p in row["series"][-14:]
         )
         cards.append(
-            f"<article><h2>{escape(row['name'])}</h2>"
-            f"<p class='price'>{row['price']} ₴</p>"
+            f"<article class='{klass}'><h2>{escape(row['name'])}</h2>"
+            f"<p class='price'>{row['price']} <small>UAH</small></p>"
             f"<p class='badge'>{escape(badge)}</p>"
             f"<div class='chart'>{bars}</div></article>"
         )
     DASHBOARD.write_text(
-        """<!doctype html><meta charset="utf-8"><title>Трекер цін</title>
+        f"""<!doctype html><html lang="uk"><meta charset="utf-8"><title>Трекер цін</title>
 <style>
-body{font-family:Segoe UI,sans-serif;background:#0f1419;color:#eee;margin:0;padding:2rem}
-h1{font-weight:600} .grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-article{background:#1b232c;border-radius:16px;padding:1.2rem}
-.price{font-size:2rem;margin:.2rem 0} .badge{opacity:.7}
-.chart{display:flex;gap:4px;align-items:flex-end;height:80px;margin-top:1rem}
-.chart i{flex:1;background:#3dd68c;border-radius:4px 4px 0 0}
+body{{font-family:Segoe UI,sans-serif;background:#070b14;color:#e8eefc;margin:0;padding:2rem}}
+.kpis{{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.2rem}}
+.kpi{{background:#121a2e;border:1px solid #243152;border-radius:14px;padding:.8rem 1rem}}
+.grid{{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}}
+article{{background:#121a2e;border:1px solid #243152;border-radius:16px;padding:1.2rem}}
+.price{{font-size:2rem;margin:.2rem 0}} .badge{{opacity:.8}}
+.up .badge{{color:#fca5a5}} .down .badge{{color:#86efac}}
+.chart{{display:flex;gap:4px;align-items:flex-end;height:80px;margin-top:1rem}}
+.chart i{{flex:1;background:#7c83ff;border-radius:4px 4px 0 0}}
+.muted{{color:#93a0c2}}
 </style>
-<h1>Трекер цін · демо</h1>
-<p>Навчальний дашборд. Знімок: """
-        + now()
-        + "</p><div class='grid'>"
-        + "".join(cards)
-        + "</div>",
+<h1>Трекер цін</h1>
+<p class="muted">Навчальний дашборд · {now()}</p>
+<div class="kpis">
+  <div class="kpi">Товарів <b>{len(rows)}</b></div>
+  <div class="kpi">Подешевшало <b>{drops}</b></div>
+</div>
+<div class="grid">{''.join(cards)}</div>
+""",
         encoding="utf-8",
     )
 

@@ -8,13 +8,18 @@ venv/
 !.env.example
 
 **/last_hash.json
+01_telegram_notify/digest.html
+02_site_monitor/status.html
 03_excel_report/report.html
 03_excel_report/report.csv
+04_simple_bot/preview.html
+04_simple_bot/orders.json
 05_price_tracker/history.json
 05_price_tracker/dashboard.html
 06_invoices/out/*.html
 07_leads_bot/leads.db
 07_leads_bot/leads.csv
+07_leads_bot/leads.html
 08_shop_parser/items.json
 08_shop_parser/catalog.html
 

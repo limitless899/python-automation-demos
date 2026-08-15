@@ -13,15 +13,15 @@
 
 | Папка | Задача |
 |---|---|
-| [`01_telegram_notify`](01_telegram_notify) | CSV → отчёт в Telegram (или превью в консоль) |
-| [`02_site_monitor`](02_site_monitor) | Изменилась ли страница (хеш HTML) |
-| [`03_excel_report`](03_excel_report) | CSV → HTML/CSV отчёт для Excel |
-| [`04_simple_bot`](04_simple_bot) | Echo-бот на aiogram |
+| [`01_telegram_notify`](01_telegram_notify) | Дайджест заказов: KPI + HTML, опционально Telegram |
+| [`02_site_monitor`](02_site_monitor) | Сторож нескольких страниц + табло |
+| [`03_excel_report`](03_excel_report) | Продажи: KPI, города, столбцы, CSV для Excel |
+| [`04_simple_bot`](04_simple_bot) | Бот магазина: каталог, FAQ, заявка (`--demo`) |
 | [`05_price_tracker`](05_price_tracker) | Трекер цен + дашборд |
 | [`06_invoices`](06_invoices) | JSON → печатный счёт A4 |
-| [`07_leads_bot`](07_leads_bot) | Бот заявок + SQLite (`--demo` без Telegram) |
-| [`08_shop_parser`](08_shop_parser) | HTML витрины → JSON + каталог |
-| [`09_mini_crm`](09_mini_crm) | Локальная таблица заявок в браузере |
+| [`07_leads_bot`](07_leads_bot) | Бот заявок: проверка телефона, SQLite, HTML-доска |
+| [`08_shop_parser`](08_shop_parser) | Парсер витрины: категории, наличие, фильтры |
+| [`09_mini_crm`](09_mini_crm) | CRM: поиск, статусы, счётчики |
 | [`docs/`](docs) | Лендинг для GitHub Pages |
 
 Как запустить каждый скрипт вручную: [`VERIFY.md`](VERIFY.md).
@@ -44,7 +44,7 @@ python 09_mini_crm/server.py
 pip install -r requirements.txt
 ```
 
-Кнопки «Перевірити» на сайте **на GitHub Pages не работают** (браузер не запускает Python). Это нормально: Pages отдаёт только HTML.
+Сайт на Pages — витрина со ссылками на код. Скрипты запускаются у себя из папок демо.
 
 ## Для заказчика
 

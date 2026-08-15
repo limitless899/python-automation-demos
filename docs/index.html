@@ -3,80 +3,142 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Навчальні демо: Python, боти, парсери, Excel/CSV. Не кейси клієнтів.">
-  <title>Python · автоматизація · демо</title>
+  <meta name="description" content="Python: Telegram-боти, звіти, парсери, рахунки. Навчальні демо, не кейси клієнтів.">
+  <title>limitless899 · Python automation</title>
   <style>
-    :root { color-scheme: dark; }
-    body { font-family: Segoe UI, sans-serif; max-width: 860px; margin: 0 auto; padding: 2rem 1rem 4rem; background: #0b1020; color: #e8eefc; line-height: 1.45; }
-    h1 { font-weight: 650; margin-bottom: .4rem; }
-    a { color: #93c5fd; }
-    .note { opacity: .75; }
-    .warn { background: #3a2208; border: 1px solid #f59e0b55; color: #fde68a; padding: .7rem 1rem; border-radius: 10px; }
-    .warn[hidden] { display: none; }
-    .live-banner { display: none; background: #143322; border: 1px solid #3dd68c55; color: #b7f7d2; padding: .7rem 1rem; border-radius: 10px; margin: 1rem 0; }
+    :root { color-scheme: dark; --bg:#070b14; --card:#121a2e; --line:#243152; --text:#e8eefc; --muted:#93a0c2; --acc:#7c83ff; }
+    * { box-sizing: border-box; }
+    body { font-family: Segoe UI, system-ui, sans-serif; margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 2.2rem 1.2rem 4rem; }
+    header { display: flex; justify-content: space-between; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+    .brand { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+    h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 680; margin: .35rem 0 .5rem; line-height: 1.15; }
+    .lead { color: var(--muted); max-width: 38rem; margin: 0 0 1rem; }
+    .pills { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 0; }
+    .pills span { background: #1a2444; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .7rem; font-size: .82rem; color: #c9d4f5; }
+    .btn { display: inline-block; background: var(--acc); color: #fff; text-decoration: none; border-radius: 10px; padding: .55rem .9rem; font-weight: 600; }
+    .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+    .actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .note { color: var(--muted); font-size: .92rem; margin-top: 1.1rem; }
+    .live-banner { display: none; background: #12301f; border: 1px solid #3dd68c44; color: #b7f7d2; padding: .7rem 1rem; border-radius: 10px; margin: 1.2rem 0 0; }
     body.live .live-banner { display: block; }
-    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 1.5rem; }
-    .card { background: #121a33; border-radius: 14px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .4rem; }
-    .card b { display: block; }
-    code { font-size: .85rem; opacity: .8; }
-    .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .35rem; }
-    .run { display: none; background: #6366f1; color: #fff; border: 0; border-radius: 8px; padding: .45rem .7rem; cursor: pointer; }
+    .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.8rem; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 1.15rem 1.2rem 1.2rem; display: flex; flex-direction: column; gap: .35rem; min-height: 180px; }
+    .card .tag { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: #a5b4fc; }
+    .card b { font-size: 1.08rem; }
+    .card p { margin: 0; color: var(--muted); flex: 1; }
+    .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-top: .5rem; }
+    .run { display: none; background: var(--acc); color: #fff; border: 0; border-radius: 8px; padding: .45rem .7rem; cursor: pointer; font-weight: 600; }
     body.live .card[data-ready="1"] .run { display: inline-block; }
     .run:disabled { opacity: .5; cursor: wait; }
-    .code-link { font-size: .9rem; }
-    #panel { display: none; margin-top: 1.5rem; background: #070b16; border-radius: 12px; padding: 1rem; }
+    .code-link { color: #93c5fd; }
+    #panel { display: none; margin-top: 1.5rem; background: #050814; border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
     body.live #panel { display: block; }
     #panel h2 { font-size: 1rem; margin: 0 0 .6rem; }
     pre { white-space: pre-wrap; font-size: .85rem; max-height: 240px; overflow: auto; }
     #links a { color: #93c5fd; margin-right: 1rem; }
-    footer { margin-top: 2.5rem; opacity: .75; font-size: .95rem; }
+    footer { margin-top: 2.8rem; color: var(--muted); font-size: .92rem; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+    footer a { color: #93c5fd; }
   </style>
 </head>
 <body>
-  <h1>Python: боти, таблиці, парсери</h1>
-  <p>Вузькі задачі на години, не на місяці. Чернетку можу показати в той самий день.</p>
-  <p class="note">Усі роботи нижче — навчальні демо з відкритим кодом, не кейси клієнтів.</p>
-  <p id="github-line" class="note"></p>
-  <p class="warn" id="placeholder-warn" hidden>
-    Заміни логін у файлі <code>docs/config.js</code> і залий знову — тоді посилання «Код» запрацюють.
-  </p>
-  <p class="live-banner">Локальний режим (portfolio-lab): папки демо знайдені. Можна натискати «Перевірити».</p>
-  <div class="grid">
-    <div class="card" data-demo="01_telegram_notify"><b>CSV → Telegram</b><p>Звіт з таблиці замовлень у чат.</p><code>01_telegram_notify</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
-    <div class="card" data-demo="02_site_monitor"><b>Монітор сторінки</b><p>Хеш HTML: ціна / текст змінився чи ні.</p><code>02_site_monitor</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
-    <div class="card" data-demo="03_excel_report"><b>Звіт з CSV</b><p>Суми по товарах → HTML + CSV для Excel.</p><code>03_excel_report</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
-    <div class="card" data-demo="04_simple_bot"><b>Echo-бот</b><p>Каркас Telegram-бота на aiogram.</p><code>04_simple_bot</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Як запустити</button></div></div>
-    <div class="card" data-demo="05_price_tracker"><b>Трекер цін</b><p>Історія цін і темний дашборд.</p><code>05_price_tracker</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
-    <div class="card" data-demo="06_invoices"><b>Рахунки A4</b><p>JSON → друкований рахунок.</p><code>06_invoices</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
-    <div class="card" data-demo="07_leads_bot"><b>Бот заявок</b><p>Ім’я / телефон / задача → SQLite → CSV.</p><code>07_leads_bot</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
-    <div class="card" data-demo="08_shop_parser"><b>Парсер вітрини</b><p>HTML магазину → JSON + каталог.</p><code>08_shop_parser</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
-    <div class="card" data-demo="09_mini_crm"><b>Mini CRM</b><p>Локальна таблиця заявок у браузері.</p><code>09_mini_crm</code><div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div></div>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="brand">limitless899 · Україна</div>
+        <h1>Python: боти, звіти, парсери</h1>
+        <p class="lead">Вузькі задачі на години, не на місяці. Якщо ТЗ зрозуміле — робочу чернетку показую того ж дня.</p>
+        <div class="pills">
+          <span>Telegram-боти</span>
+          <span>CSV / Excel</span>
+          <span>Парсинг вітрин</span>
+          <span>Моніторинг цін</span>
+          <span>Рахунки</span>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="btn" id="repo-btn" href="https://github.com/limitless899/python-automation-demos">GitHub</a>
+        <a class="btn ghost" href="https://github.com/limitless899/python-automation-demos#readme">Як запустити</a>
+      </div>
+    </header>
+    <p class="note">Нижче — навчальні демо з відкритим кодом, не комерційні кейси клієнтів.</p>
+    <p class="live-banner">Локальний запуск: можна натискати «Перевірити» і відкрити згенеровані сторінки.</p>
+    <div class="grid">
+      <div class="card" data-demo="01_telegram_notify">
+        <span class="tag">Telegram · CSV</span>
+        <b>Дайджест замовлень</b>
+        <p>Зведення з таблиці: суми, статуси, HTML-дайджест. У чат — якщо є токен.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="02_site_monitor">
+        <span class="tag">Моніторинг</span>
+        <b>Сторож сторінок</b>
+        <p>Кілька вітрин одразу: хеш, заголовок, статус «змінилось / без змін», HTML-табло.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="03_excel_report">
+        <span class="tag">Звіт</span>
+        <b>Продажі з CSV</b>
+        <p>KPI, суми по товарах і містах, стовпчики, файл для Excel.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="04_simple_bot">
+        <span class="tag">Telegram-бот</span>
+        <b>Бот магазину</b>
+        <p>Каталог, FAQ, оформлення замовлення, збереження заявок. Є режим без токена.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="05_price_tracker">
+        <span class="tag">Ціни</span>
+        <b>Трекер цін</b>
+        <p>Історія, дельта, темний дашборд — зручний скрін для відгуку.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="06_invoices">
+        <span class="tag">Документи</span>
+        <b>Рахунки A4</b>
+        <p>JSON → друкований рахунок: реквізити, ПДВ, підсумок.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="07_leads_bot">
+        <span class="tag">Ліди</span>
+        <b>Бот заявок</b>
+        <p>Анкета, перевірка телефону, SQLite, CSV та HTML-дошка лідів.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="08_shop_parser">
+        <span class="tag">Парсер</span>
+        <b>Каталог з вітрини</b>
+        <p>Категорії, наявність, JSON + фільтрований каталог.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+      <div class="card" data-demo="09_mini_crm">
+        <span class="tag">CRM</span>
+        <b>Заявки в браузері</b>
+        <p>Пошук, зміна статусу, лічильники. Локально, без хмари.</p>
+        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+      </div>
+    </div>
+    <div id="panel">
+      <h2>Результат</h2>
+      <div id="links"></div>
+      <pre id="log">Натисни «Перевірити» на картці.</pre>
+    </div>
+    <footer>
+      <p>Навчальні демо, відкритий код. Не видаю їх за замовлення клієнтів.</p>
+      <p><a id="repo-foot" href="https://github.com/limitless899/python-automation-demos">github.com/limitless899/python-automation-demos</a></p>
+    </footer>
   </div>
-  <div id="panel">
-    <h2>Результат</h2>
-    <div id="links"></div>
-    <pre id="log">Натисни «Перевірити» на картці.</pre>
-  </div>
-  <footer>
-    <p>GitHub Pages показує лише цю сторінку. Скрипти Python — у репозиторії (кнопка «Код»).</p>
-    <p>Локальні кнопки «Перевірити»: папка <code>portfolio-lab</code>, команда <code>python serve.py</code>.</p>
-  </footer>
   <script src="config.js"></script>
   <script>
-    const cfg = window.PORTFOLIO || { githubUser: "YOUR_GITHUB_USERNAME", githubRepo: "python-automation-demos" };
-    const placeholder = !cfg.githubUser || cfg.githubUser === "YOUR_GITHUB_USERNAME";
+    const cfg = window.PORTFOLIO || { githubUser: "limitless899", githubRepo: "python-automation-demos" };
     const repoUrl = "https://github.com/" + cfg.githubUser + "/" + cfg.githubRepo;
-    const line = document.getElementById("github-line");
-    if (placeholder) {
-      document.getElementById("placeholder-warn").hidden = false;
-      line.innerHTML = "Репозиторій ще не прив’язано. Див. PUBLISH.md.";
-    } else {
-      line.innerHTML = 'Код: <a href="' + repoUrl + '">' + cfg.githubUser + "/" + cfg.githubRepo + "</a>";
-    }
+    document.getElementById("repo-btn").href = repoUrl;
+    document.getElementById("repo-foot").href = repoUrl;
+    document.getElementById("repo-foot").textContent = cfg.githubUser + "/" + cfg.githubRepo;
     document.querySelectorAll(".card[data-demo]").forEach((card) => {
       const a = card.querySelector(".code-link");
-      const id = card.dataset.demo;
-      a.href = repoUrl + "/tree/main/" + id;
+      a.href = repoUrl + "/tree/main/" + card.dataset.demo;
       a.target = "_blank";
       a.rel = "noopener";
     });
@@ -95,9 +157,7 @@
         document.querySelectorAll(".card[data-demo]").forEach((card) => {
           if (set.has(card.dataset.demo)) card.dataset.ready = "1";
         });
-      } catch (_) {
-        /* GitHub Pages / відкритий HTML — кнопок немає, це нормально */
-      }
+      } catch (_) {}
     }
 
     document.querySelectorAll(".run").forEach((btn) => {
@@ -119,7 +179,7 @@
             linksEl.appendChild(a);
           });
         } catch (err) {
-          logEl.textContent = "Немає локального сервера. З portfolio-lab: python serve.py";
+          logEl.textContent = "Локальний сервер не запущено.";
         }
         btn.disabled = false;
       });

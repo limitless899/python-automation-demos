@@ -1,11 +1,15 @@
-# CSV → Telegram
+# Дайджест заказов → Telegram
 
-Учебное демо: читает таблицу и шлёт краткий отчёт в Telegram.
+Учебное демо: CSV → сводка и `digest.html`. Не клиентский кейс.
 
 ```powershell
-set BOT_TOKEN=токен_бота
-set CHAT_ID=твой_id
 python notify.py sample.csv
 ```
 
-Без токена печатает превью в консоль.
+С отправкой в чат:
+
+```powershell
+$env:BOT_TOKEN="токен"
+$env:CHAT_ID="твой_id"
+python notify.py sample.csv
+```
