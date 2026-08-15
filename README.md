@@ -7,7 +7,7 @@
 **Сайт (GitHub Pages):** после публикации будет  
 `https://limitless899.github.io/python-automation-demos/`
 
-Замени `limitless899` в [`site/config.js`](site/config.js) и в этом README.
+Логин GitHub уже прописан в [`docs/config.js`](docs/config.js).
 
 ## Что внутри
 
@@ -22,7 +22,7 @@
 | [`07_leads_bot`](07_leads_bot) | Бот заявок + SQLite (`--demo` без Telegram) |
 | [`08_shop_parser`](08_shop_parser) | HTML витрины → JSON + каталог |
 | [`09_mini_crm`](09_mini_crm) | Локальная таблица заявок в браузере |
-| [`site/`](site) | Эта лендинг-страница для GitHub Pages |
+| [`docs/`](docs) | Лендинг для GitHub Pages |
 
 Как запустить каждый скрипт вручную: [`VERIFY.md`](VERIFY.md).
 
