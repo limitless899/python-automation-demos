@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Python: Telegram-боти, звіти, парсери, рахунки. Навчальні демо, не кейси клієнтів.">
+  <meta name="description" id="meta-desc" content="Python: Telegram-боти, звіти, парсери, рахунки. Навчальні демо, не кейси клієнтів.">
   <title>limitless899 · Python automation</title>
   <style>
     :root { color-scheme: dark; --bg:#070b14; --card:#121a2e; --line:#243152; --text:#e8eefc; --muted:#93a0c2; --acc:#7c83ff; }
@@ -18,7 +18,10 @@
     .pills span { background: #1a2444; border: 1px solid var(--line); border-radius: 999px; padding: .25rem .7rem; font-size: .82rem; color: #c9d4f5; }
     .btn { display: inline-block; background: var(--acc); color: #fff; text-decoration: none; border-radius: 10px; padding: .55rem .9rem; font-weight: 600; }
     .btn.ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
-    .actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+    .actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; }
+    .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .lang button { background: transparent; color: var(--muted); border: 0; padding: .5rem .7rem; cursor: pointer; font-weight: 700; letter-spacing: .04em; }
+    .lang button[aria-pressed="true"] { background: #1a2444; color: #fff; }
     .note { color: var(--muted); font-size: .92rem; margin-top: 1.1rem; }
     .live-banner { display: none; background: #12301f; border: 1px solid #3dd68c44; color: #b7f7d2; padding: .7rem 1rem; border-radius: 10px; margin: 1.2rem 0 0; }
     body.live .live-banner { display: block; }
@@ -45,95 +48,153 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="brand">limitless899 · Україна</div>
-        <h1>Python: боти, звіти, парсери</h1>
-        <p class="lead">Вузькі задачі на години, не на місяці. Якщо ТЗ зрозуміле — робочу чернетку показую того ж дня.</p>
+        <div class="brand" data-i18n="brand">limitless899 · Україна</div>
+        <h1 data-i18n="title">Python: боти, звіти, парсери</h1>
+        <p class="lead" data-i18n="lead">Вузькі задачі на години, не на місяці. Якщо ТЗ зрозуміле — робочу чернетку показую того ж дня.</p>
         <div class="pills">
-          <span>Telegram-боти</span>
+          <span data-i18n="pill1">Telegram-боти</span>
           <span>CSV / Excel</span>
-          <span>Парсинг вітрин</span>
-          <span>Моніторинг цін</span>
-          <span>Рахунки</span>
+          <span data-i18n="pill3">Парсинг вітрин</span>
+          <span data-i18n="pill4">Моніторинг цін</span>
+          <span data-i18n="pill5">Рахунки</span>
         </div>
       </div>
       <div class="actions">
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
         <a class="btn" id="repo-btn" href="https://github.com/limitless899/python-automation-demos">GitHub</a>
-        <a class="btn ghost" href="https://github.com/limitless899/python-automation-demos#readme">Як запустити</a>
+        <a class="btn ghost" id="how-btn" href="https://github.com/limitless899/python-automation-demos#readme" data-i18n="how">Як запустити</a>
       </div>
     </header>
-    <p class="note">Нижче — навчальні демо з відкритим кодом, не комерційні кейси клієнтів.</p>
-    <p class="live-banner">Локальний запуск: можна натискати «Перевірити» і відкрити згенеровані сторінки.</p>
+    <p class="note" data-i18n="note">Нижче — навчальні демо з відкритим кодом, не комерційні кейси клієнтів.</p>
+    <p class="live-banner" data-i18n="live">Локальний запуск: можна натискати «Перевірити» і відкрити згенеровані сторінки.</p>
     <div class="grid">
       <div class="card" data-demo="01_telegram_notify">
-        <span class="tag">Telegram · CSV</span>
-        <b>Дайджест замовлень</b>
-        <p>Зведення з таблиці: суми, статуси, HTML-дайджест. У чат — якщо є токен.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t01">Telegram · CSV</span>
+        <b data-i18n="h01">Дайджест замовлень</b>
+        <p data-i18n="d01">Зведення з таблиці: суми, статуси, HTML-дайджест. У чат — якщо є токен.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="02_site_monitor">
-        <span class="tag">Моніторинг</span>
-        <b>Сторож сторінок</b>
-        <p>Кілька вітрин одразу: хеш, заголовок, статус «змінилось / без змін», HTML-табло.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t02">Моніторинг</span>
+        <b data-i18n="h02">Сторож сторінок</b>
+        <p data-i18n="d02">Кілька вітрин одразу: хеш, заголовок, статус «змінилось / без змін», HTML-табло.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="03_excel_report">
-        <span class="tag">Звіт</span>
-        <b>Продажі з CSV</b>
-        <p>KPI, суми по товарах і містах, стовпчики, файл для Excel.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t03">Звіт</span>
+        <b data-i18n="h03">Продажі з CSV</b>
+        <p data-i18n="d03">KPI, суми по товарах і містах, стовпчики, файл для Excel.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="04_simple_bot">
-        <span class="tag">Telegram-бот</span>
-        <b>Бот магазину</b>
-        <p>Каталог, FAQ, оформлення замовлення, збереження заявок. Є режим без токена.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t04">Telegram-бот</span>
+        <b data-i18n="h04">Бот магазину</b>
+        <p data-i18n="d04">Каталог, FAQ, оформлення замовлення, збереження заявок. Є режим без токена.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="05_price_tracker">
-        <span class="tag">Ціни</span>
-        <b>Трекер цін</b>
-        <p>Історія, дельта, темний дашборд — зручний скрін для відгуку.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t05">Ціни</span>
+        <b data-i18n="h05">Трекер цін</b>
+        <p data-i18n="d05">Історія, дельта, темний дашборд — зручний скрін для відгуку.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="06_invoices">
-        <span class="tag">Документи</span>
-        <b>Рахунки A4</b>
-        <p>JSON → друкований рахунок: реквізити, ПДВ, підсумок.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t06">Документи</span>
+        <b data-i18n="h06">Рахунки A4</b>
+        <p data-i18n="d06">JSON → друкований рахунок: реквізити, ПДВ, підсумок.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="07_leads_bot">
-        <span class="tag">Ліди</span>
-        <b>Бот заявок</b>
-        <p>Анкета, перевірка телефону, SQLite, CSV та HTML-дошка лідів.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t07">Ліди</span>
+        <b data-i18n="h07">Бот заявок</b>
+        <p data-i18n="d07">Анкета, перевірка телефону, SQLite, CSV та HTML-дошка лідів.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="08_shop_parser">
-        <span class="tag">Парсер</span>
-        <b>Каталог з вітрини</b>
-        <p>Категорії, наявність, JSON + фільтрований каталог.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t08">Парсер</span>
+        <b data-i18n="h08">Каталог з вітрини</b>
+        <p data-i18n="d08">Категорії, наявність, JSON + фільтрований каталог.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
       <div class="card" data-demo="09_mini_crm">
-        <span class="tag">CRM</span>
-        <b>Заявки в браузері</b>
-        <p>Пошук, зміна статусу, лічильники. Локально, без хмари.</p>
-        <div class="row"><a class="code-link" href="#">Код</a><button class="run" type="button">Перевірити</button></div>
+        <span class="tag" data-i18n="t09">CRM</span>
+        <b data-i18n="h09">Заявки в браузері</b>
+        <p data-i18n="d09">Пошук, зміна статусу, лічильники. Локально, без хмари.</p>
+        <div class="row"><a class="code-link" href="#" data-i18n="code">Код</a><button class="run" type="button" data-i18n="run">Перевірити</button></div>
       </div>
     </div>
     <div id="panel">
-      <h2>Результат</h2>
+      <h2 data-i18n="result">Результат</h2>
       <div id="links"></div>
-      <pre id="log">Натисни «Перевірити» на картці.</pre>
+      <pre id="log"></pre>
     </div>
     <footer>
-      <p>Навчальні демо, відкритий код. Не видаю їх за замовлення клієнтів.</p>
+      <p data-i18n="footer">Навчальні демо, відкритий код. Не видаю їх за замовлення клієнтів.</p>
       <p><a id="repo-foot" href="https://github.com/limitless899/python-automation-demos">github.com/limitless899/python-automation-demos</a></p>
     </footer>
   </div>
   <script src="config.js"></script>
   <script>
+    const I18N = {
+      uk: {
+        htmlLang: "uk",
+        desc: "Python: Telegram-боти, звіти, парсери, рахунки. Навчальні демо, не кейси клієнтів.",
+        brand: "limitless899 · Україна",
+        title: "Python: боти, звіти, парсери",
+        lead: "Вузькі задачі на години, не на місяці. Якщо ТЗ зрозуміле — робочу чернетку показую того ж дня.",
+        pill1: "Telegram-боти", pill3: "Парсинг вітрин", pill4: "Моніторинг цін", pill5: "Рахунки",
+        how: "Як запустити",
+        note: "Нижче — навчальні демо з відкритим кодом, не комерційні кейси клієнтів.",
+        live: "Локальний запуск: можна натискати «Перевірити» і відкрити згенеровані сторінки.",
+        code: "Код", run: "Перевірити", result: "Результат",
+        logIdle: "Натисни «Перевірити» на картці.",
+        logRun: "Запуск ",
+        logFail: "Локальний сервер не запущено.",
+        footer: "Навчальні демо, відкритий код. Не видаю їх за замовлення клієнтів.",
+        t01: "Telegram · CSV", h01: "Дайджест замовлень", d01: "Зведення з таблиці: суми, статуси, HTML-дайджест. У чат — якщо є токен.",
+        t02: "Моніторинг", h02: "Сторож сторінок", d02: "Кілька вітрин одразу: хеш, заголовок, статус «змінилось / без змін», HTML-табло.",
+        t03: "Звіт", h03: "Продажі з CSV", d03: "KPI, суми по товарах і містах, стовпчики, файл для Excel.",
+        t04: "Telegram-бот", h04: "Бот магазину", d04: "Каталог, FAQ, оформлення замовлення, збереження заявок. Є режим без токена.",
+        t05: "Ціни", h05: "Трекер цін", d05: "Історія, дельта, темний дашборд — зручний скрін для відгуку.",
+        t06: "Документи", h06: "Рахунки A4", d06: "JSON → друкований рахунок: реквізити, ПДВ, підсумок.",
+        t07: "Ліди", h07: "Бот заявок", d07: "Анкета, перевірка телефону, SQLite, CSV та HTML-дошка лідів.",
+        t08: "Парсер", h08: "Каталог з вітрини", d08: "Категорії, наявність, JSON + фільтрований каталог.",
+        t09: "CRM", h09: "Заявки в браузері", d09: "Пошук, зміна статусу, лічильники. Локально, без хмари.",
+      },
+      en: {
+        htmlLang: "en",
+        desc: "Python: Telegram bots, reports, parsers, invoices. Educational demos, not client case studies.",
+        brand: "limitless899 · Ukraine",
+        title: "Python: bots, reports, parsers",
+        lead: "Small jobs measured in hours, not months. If the brief is clear, I can show a working draft the same day.",
+        pill1: "Telegram bots", pill3: "Shop parsers", pill4: "Price monitoring", pill5: "Invoices",
+        how: "How to run",
+        note: "These are open-source educational demos, not commercial client case studies.",
+        live: "Local mode: use Check to run a demo and open the generated pages.",
+        code: "Code", run: "Check", result: "Result",
+        logIdle: "Press Check on a card.",
+        logRun: "Running ",
+        logFail: "Local server is not running.",
+        footer: "Educational demos with open source. I do not present them as client work.",
+        t01: "Telegram · CSV", h01: "Order digest", d01: "Totals and statuses from a CSV, plus an HTML digest. Sends to chat if a token is set.",
+        t02: "Monitoring", h02: "Page watcher", d02: "Several storefronts at once: hash, title, changed / unchanged, HTML board.",
+        t03: "Report", h03: "CSV sales report", d03: "KPIs, totals by product and city, bar chart, Excel-ready CSV.",
+        t04: "Telegram bot", h04: "Shop bot", d04: "Catalog, FAQ, order form, saved requests. Works without a token in demo mode.",
+        t05: "Prices", h05: "Price tracker", d05: "History, delta, dark dashboard — a clean screenshot for a bid.",
+        t06: "Documents", h06: "A4 invoices", d06: "JSON → printable invoice: details, VAT, totals.",
+        t07: "Leads", h07: "Lead bot", d07: "Form, phone check, SQLite, CSV and an HTML lead board.",
+        t08: "Parser", h08: "Storefront catalog", d08: "Categories, stock, JSON and a filterable catalog.",
+        t09: "CRM", h09: "Leads in the browser", d09: "Search, status changes, counters. Local only, no cloud.",
+      },
+    };
+
     const cfg = window.PORTFOLIO || { githubUser: "limitless899", githubRepo: "python-automation-demos" };
     const repoUrl = "https://github.com/" + cfg.githubUser + "/" + cfg.githubRepo;
     document.getElementById("repo-btn").href = repoUrl;
+    document.getElementById("how-btn").href = repoUrl + "#readme";
     document.getElementById("repo-foot").href = repoUrl;
     document.getElementById("repo-foot").textContent = cfg.githubUser + "/" + cfg.githubRepo;
     document.querySelectorAll(".card[data-demo]").forEach((card) => {
@@ -145,6 +206,31 @@
 
     const logEl = document.getElementById("log");
     const linksEl = document.getElementById("links");
+    let lang = localStorage.getItem("lang") === "en" ? "en" : "uk";
+
+    function t(key) {
+      return (I18N[lang] && I18N[lang][key]) || I18N.uk[key] || key;
+    }
+
+    function applyLang(next) {
+      lang = next === "en" ? "en" : "uk";
+      localStorage.setItem("lang", lang);
+      const pack = I18N[lang];
+      document.documentElement.lang = pack.htmlLang;
+      document.getElementById("meta-desc").setAttribute("content", pack.desc);
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (pack[key]) el.textContent = pack[key];
+      });
+      document.querySelectorAll(".lang button").forEach((btn) => {
+        btn.setAttribute("aria-pressed", btn.dataset.lang === lang ? "true" : "false");
+      });
+      if (!logEl.dataset.busy) logEl.textContent = pack.logIdle;
+    }
+
+    document.querySelectorAll(".lang button").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
 
     async function probe() {
       try {
@@ -164,7 +250,8 @@
       btn.addEventListener("click", async () => {
         const id = btn.closest(".card").dataset.demo;
         btn.disabled = true;
-        logEl.textContent = "Запуск " + id + " …";
+        logEl.dataset.busy = "1";
+        logEl.textContent = t("logRun") + id + " …";
         linksEl.innerHTML = "";
         try {
           const res = await fetch("/api/run/" + id, { method: "POST" });
@@ -179,12 +266,14 @@
             linksEl.appendChild(a);
           });
         } catch (err) {
-          logEl.textContent = "Локальний сервер не запущено.";
+          logEl.textContent = t("logFail");
         }
+        delete logEl.dataset.busy;
         btn.disabled = false;
       });
     });
 
+    applyLang(lang);
     probe();
   </script>
 </body>
