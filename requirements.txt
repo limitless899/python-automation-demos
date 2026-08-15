@@ -1,3 +1,5 @@
+# Most demos use the Python 3.11+ standard library only.
 # Більшість демо — лише стандартна бібліотека Python 3.11+.
-# Потрібно тільки для живих Telegram-ботів (04 і 07 без --demo):
+# Needed only for live Telegram bots (04 and 07 without --demo):
+# Потрібно лише для живих Telegram-ботів (04 і 07 без --demo):
 aiogram>=3.4,<4

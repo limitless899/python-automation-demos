@@ -1,15 +1,33 @@
-# Page watcher
+# Page watcher / Сторож сторінок
 
-Educational demo: several local storefronts → `status.html`. Not a client case study.
+Educational demo: several local pages → `status.html`. Not a client case study.  
+Навчальне демо: кілька локальних сторінок → `status.html`. Це не кейс клієнта.
+
+## English
 
 ```powershell
 python monitor.py
 python monitor.py
 ```
 
-**OK if:** first run says first snapshot, second run says unchanged; `status.html` has three cards.
+**OK if:** the first run is a first snapshot, the second run is unchanged; `status.html` shows three cards.
 
-Live URL (optional):
+Optional live URL:
+
+```powershell
+python monitor.py https://example.com
+```
+
+## Українська
+
+```powershell
+python monitor.py
+python monitor.py
+```
+
+**Добре, якщо:** перший запуск — «перший знімок», другий — «без змін»; у `status.html` три картки.
+
+Живий URL (за бажанням):
 
 ```powershell
 python monitor.py https://example.com
