@@ -1,9 +1,9 @@
-# Парсер вітрини
+# Storefront parser
 
-Навчальне демо: розбирає `shop.html` у структурований JSON і картки каталогу.
+Educational demo: parses `shop.html` into JSON and catalog cards. Not a client case study.
 
 ```powershell
 python parse.py
 ```
 
-Перевірка: у консолі 6 товарів, `SKU-102` зі статусом `out`. Відкрий `catalog.html` — фільтр категорій і плашка «немає» на клавіатурі.
+**OK if:** 6 items in the console, `SKU-102` is `out`. Open `catalog.html` — category filters and an out-of-stock badge on the keyboard.

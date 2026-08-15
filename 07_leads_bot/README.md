@@ -1,10 +1,12 @@
-# Бот заявок
+# Lead bot
 
-Учебное демо: анкета → SQLite → CSV и HTML-доска. Не клиентский кейс.
+Educational demo: form → SQLite → CSV and an HTML board. Not a client case study.
 
 ```powershell
 python bot.py --demo
 ```
 
-Открой `leads.html`. Живой бот: `$env:BOT_TOKEN="..."` → `python bot.py`.  
-Команды: `/start`, `/list`, `/export`, `/cancel`.
+**OK if:** three leads (Maryna, Oleh, Iryna); `leads.html` opens.
+
+Live bot: `$env:BOT_TOKEN="..."` then `python bot.py`.  
+Commands: `/start`, `/list`, `/export`, `/cancel`.

@@ -1,15 +1,17 @@
-# Дайджест заказов → Telegram
+# Order digest → Telegram
 
-Учебное демо: CSV → сводка и `digest.html`. Не клиентский кейс.
+Educational demo: CSV → summary text and `digest.html`. Not a client case study.
 
 ```powershell
 python notify.py sample.csv
 ```
 
-С отправкой в чат:
+**OK if:** console shows 7 orders and total **15 640 UAH**; `digest.html` opens in a browser.
+
+Send to Telegram (optional):
 
 ```powershell
-$env:BOT_TOKEN="токен"
-$env:CHAT_ID="твой_id"
+$env:BOT_TOKEN="token"
+$env:CHAT_ID="your_id"
 python notify.py sample.csv
 ```

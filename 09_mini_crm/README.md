@@ -1,9 +1,9 @@
-# Mini CRM у браузері
+# Mini CRM in the browser
 
-Навчальне демо: локальна таблиця заявок на `http://127.0.0.1:8765` (без Django/Flask).
+Educational demo: local leads table at `http://127.0.0.1:8765` (no Django/Flask). Not a client case study.
 
 ```powershell
 python server.py
 ```
 
-Перевірка: три рядки, лічильники статусів. Пошук і клік по статусу змінюють стан. Нова заявка — формою. Зупинка: Ctrl+C.
+**OK if:** three rows and status counters. Search works. Click a status to cycle it. Add a lead with the form. Stop: Ctrl+C.

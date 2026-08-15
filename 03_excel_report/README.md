@@ -1,7 +1,9 @@
-# CSV → отчёт
+# CSV sales report
 
-Учебное демо: группирует продажи и пишет `report.html` + `report.csv` (Excel открывает CSV).
+Educational demo: groups sales and writes `report.html` plus `report.csv` (opens in Excel). Not a client case study.
 
 ```powershell
 python report.py sales.csv
 ```
+
+**OK if:** revenue **5988.50**, coffee **4446.00**; `report.html` shows KPI cards and bars.

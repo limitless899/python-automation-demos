@@ -1,9 +1,9 @@
-# Генератор рахунків
+# Invoice generator
 
-Навчальне демо: JSON-замовлення → друкований HTML (Ctrl+P у браузері).
+Educational demo: JSON orders → printable HTML (Ctrl+P in the browser). Not a client case study.
 
 ```powershell
 python make_invoices.py
 ```
 
-Перевірка: відкрий `out/invoice-2026-014.html`. Має бути таблиця послуг і сума **5700,00 UAH**.
+**OK if:** `out/invoice-2026-014.html` has a service table and total **5 700,00 UAH**.

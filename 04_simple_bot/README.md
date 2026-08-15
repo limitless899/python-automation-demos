@@ -1,18 +1,20 @@
-# Бот магазину послуг
+# Shop bot
 
-Учебное демо на aiogram: каталог, FAQ, заявка. Не клиентский кейс.
+Educational demo (aiogram): catalog, FAQ, order form. Not a client case study.
 
-Без Telegram:
+Without Telegram:
 
 ```powershell
 python bot.py --demo
 ```
 
-Открой `preview.html`. Живой бот:
+**OK if:** catalog lists three services; `preview.html` opens with FAQ and sample orders.
+
+Live bot:
 
 ```powershell
-$env:BOT_TOKEN="токен_от_BotFather"
+$env:BOT_TOKEN="token_from_BotFather"
 python bot.py
 ```
 
-В чате: /start → Каталог / FAQ / Замовити. `/cancel` сбрасывает анкету.
+In chat: `/start` → Catalog / FAQ / Order. `/cancel` resets the form.

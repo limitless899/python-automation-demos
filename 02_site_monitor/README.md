@@ -1,13 +1,15 @@
-# Сторож страниц
+# Page watcher
 
-Учебное демо: несколько локальных витрин → `status.html`. Не клиентский кейс.
+Educational demo: several local storefronts → `status.html`. Not a client case study.
 
 ```powershell
 python monitor.py
 python monitor.py
 ```
 
-Второй запуск покажет «без змін». Живой URL:
+**OK if:** first run says first snapshot, second run says unchanged; `status.html` has three cards.
+
+Live URL (optional):
 
 ```powershell
 python monitor.py https://example.com

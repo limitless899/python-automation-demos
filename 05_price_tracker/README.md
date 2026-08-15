@@ -1,9 +1,11 @@
-# Трекер цін → HTML-дашборд
+# Price tracker
 
-Навчальне демо: знімає ціни з локальних «вітрин», пише історію і красиву сторінку `dashboard.html`.
+Educational demo: reads prices from local HTML fixtures, writes history and `dashboard.html`. Not a client case study.
 
 ```powershell
 python tracker.py
 ```
 
-Перевірка: відкрий `dashboard.html` у браузері. Зміни цифру в `fixtures/coffee.html` (наприклад 420 → 390) і запусти ще раз — має з’явитись «дешевше».
+**OK if:** coffee is **420** UAH; `dashboard.html` shows three cards.
+
+Change `420` to `390` in `fixtures/coffee.html` and run again — the badge should say cheaper.
